@@ -1,10 +1,14 @@
 # 依赖
 node_modules/
 
-# 构建产物（由 npm run build / pack 生成，发布走 Release 附件）
-dist/
+# 构建产物的压缩包走 Release 附件，不单独提交
 *.vnpkg
 *.tsbuildinfo
+
+# 注意：dist/ 是提交进仓库的。
+# Vnite 插件市场拿不到 Release 附件时会静默回退去下载仓库源码包（main.zip），
+# 源码里若没有 dist/ 就会加载失败（Cannot find module '.../dist/index.js'）。
+# 所以改完代码要 npm run build 并把 dist/ 一起提交。
 
 # 日志与临时文件
 *.log

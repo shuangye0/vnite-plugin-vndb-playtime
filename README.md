@@ -111,9 +111,12 @@ npm run smoke    # 内存版 IPluginAPI + 真实 VNDB，39 项断言
 | `src/sync.ts` | 写入 `metadata.extra`，幂等 + 回读校验 |
 | `src/vndb.ts` `http.ts` `cache.ts` | API 客户端、限流重试、缓存 |
 
+`dist/` 已提交进仓库：Vnite 插件市场在拿不到 Release 附件时会静默回退去下载仓库源码包，源码里没有 `dist/` 就会加载失败。所以改完代码要 `npm run build` 并把 `dist/` 一起提交。
+
 发版：推 `v*` 标签触发 GitHub Actions 自动编译打包并创建 Release。
 
 ```bash
+npm run build && git add -A && git commit -m "chore: 更新 dist"
 npm version patch && git push --follow-tags
 ```
 
