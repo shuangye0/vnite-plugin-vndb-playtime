@@ -28,11 +28,6 @@ cd vnite-plugin-vndb-playtime
 npm install && npm run pack      # 产物：dist/*.vnpkg
 ```
 
-**手动安装**
-
-把 `.vnpkg` 解压到 `<Vnite 安装目录>\app\plugins\vnite-plugin-vndb-playtime\`，重启后在插件页启用。目录内应有 `manifest.json`、`package.json`、`dist/index.js`。
-
----
 
 ## 用法
 
