@@ -18,14 +18,14 @@
 
 ### 方式一：下载现成插件包（推荐）
 
-1. 在本仓库右侧 **Releases** 页面下载最新 `vnite-plugin-vndb-playtime-x.y.z.vnpkg`；
+1. 到 [Releases](https://github.com/shuangye0/vnite-plugin-vndb-playtime/releases/latest) 下载最新的 `vnite-plugin-vndb-playtime-x.y.z.vnpkg`；
 2. 打开 Vnite → 左侧「插件」页 → 安装 / 导入 → 选择该文件；
 3. 启用插件，等待首次补齐完成。
 
 ### 方式二：从源码构建
 
 ```bash
-git clone <本仓库地址>
+git clone https://github.com/shuangye0/vnite-plugin-vndb-playtime.git
 cd vnite-plugin-vndb-playtime
 npm install
 npm run pack          # 编译 + 打包
