@@ -6,7 +6,7 @@
   "license": "MIT",
   "vniteVersion": "^4.0.0",
   "main": "dist/index.js",
-  "category": "common",
+  "category": "scraper",
   "keywords": [
     "vnite-plugin",
     "vndb",
