@@ -1,0 +1,73 @@
+{
+  "id": "vnite-plugin-vndb-playtime",
+  "name": "VNDB 参考游玩时长",
+  "description": "从 VNDB 拉取视觉小说的参考游玩时长，按 VNDB 原样格式（如「长（54h8m，380 票）」）写入游戏元数据的自定义字段，显示在游戏详情「额外信息」中；支持新增自动抓取与手动刮削。",
+  "version": "1.1.0",
+  "license": "MIT",
+  "vniteVersion": "^4.0.0",
+  "main": "dist/index.js",
+  "category": "common",
+  "keywords": [
+    "vnite-plugin",
+    "vndb",
+    "playtime",
+    "scraper",
+    "visual-novel",
+    "metadata"
+  ],
+  "configuration": [
+    {
+      "id": "extraKey",
+      "title": "自定义字段名",
+      "description": "写入 metadata.extra 的键名。修改后旧字段不会自动删除，需要手动清理。",
+      "type": "string",
+      "default": "VNDB 参考时长",
+      "controlOptions": {
+        "controlType": "input",
+        "inputType": "text",
+        "placeholder": "VNDB 参考时长"
+      }
+    },
+    {
+      "id": "autoSyncOnAdded",
+      "title": "新增游戏时自动抓取",
+      "description": "监听 game:added 事件，游戏入库后自动查询 VNDB 并写入时长。",
+      "type": "boolean",
+      "default": true,
+      "controlOptions": {
+        "controlType": "switch"
+      }
+    },
+    {
+      "id": "backfillOnActivate",
+      "title": "启用时补齐缺失字段",
+      "description": "插件激活时扫描库中缺少该字段的游戏并逐一补齐（已有字段的游戏不产生网络请求）。",
+      "type": "boolean",
+      "default": true,
+      "controlOptions": {
+        "controlType": "switch"
+      }
+    },
+    {
+      "id": "searchFallback",
+      "title": "无 VNDB ID 时按名称搜索",
+      "description": "关闭后，仅对已带 VNDB ID 或 VNDB 关联链接的游戏生效，避免同名作品误匹配。",
+      "type": "boolean",
+      "default": true,
+      "controlOptions": {
+        "controlType": "switch"
+      }
+    }
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
+    "pack": "npm run build && npx vnite-plugin-sdk pack .",
+    "smoke": "npm run build && node scripts/smoke.cjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.1",
+    "typescript": "^5.8.3",
+    "vnite-plugin-sdk": "^0.2.2"
+  }
+}
